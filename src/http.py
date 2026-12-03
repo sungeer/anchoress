@@ -11,14 +11,14 @@ class _ClientHolder:
     def init(self):
         self._client = httpx2.Client(
             timeout=httpx2.Timeout(
-                connect=5.0,  # 连接阶段快速失败
-                read=30.0,  # 给服务端留足处理时间
-                write=5.0,  # 发送请求体
-                pool=5.0  # 池排队超时
+                connect=5.0,
+                read=30.0,
+                write=5.0,
+                pool=5.0
             ),
             limits=httpx2.Limits(
                 max_connections=5,
-                keepalive_expiry=0.0,
+                keepalive_expiry=None,
             ),
             verify=False,
         )
