@@ -17,17 +17,15 @@ def chat(memory: Memory) -> str:
         'model': settings.LLM_MODEL,
         'messages': messages,
         'stream': False,
-        'thinking': {'type': 'disabled'}
+        'thinking': {
+            'type': 'disabled'
+        }
     }
 
     client = httpx.get_client()
 
     response = client.post(url, headers=headers, json=payload)
-
-    response.raise_for_status()
-
     data = response.json()
-    # print(f'llm response data:\n{data}')
 
     choices = data.get('choices')
     choice, *_ = choices

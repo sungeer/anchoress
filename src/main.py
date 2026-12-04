@@ -37,13 +37,13 @@ def main() -> None:
         if user_input.lower() == '/clear':
             memory.clear()
             memory.add(system_message)
-            print('* 记忆已清空，开始新对话')
+            print('* clear memory')
             continue
 
         try:
             result = agent.run(user_input, memory)
         except Exception as exc:
-            print(f'● 本次请求失败:\n{exc}')
+            print(f'● this is error:\n{exc}')
             continue
 
         print(f'● {result}')
