@@ -7,9 +7,6 @@ VERSION = '26.1204.1705'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# 启动时所在目录，作为工具的默认工作目录
-WORKSPACE = Path.cwd().resolve()
-
 dotenv_path = BASE_DIR / '.env'
 if dotenv_path.exists():
     load_dotenv(dotenv_path)

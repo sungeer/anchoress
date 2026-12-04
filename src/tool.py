@@ -3,14 +3,14 @@ import subprocess
 
 from src import settings
 
-# 参考 pi 的输出上限：只保留末尾 2000 行
+# 输出上限：只保留末尾 2000 行
 MAX_LINES = 2000
 
 _SYSTEM_ROOT = os.environ.get('SystemRoot', r'C:\Windows')
 
 
 def run_bash(command: str, timeout: float | None = None) -> str:
-    """在 Git Bash 中执行 command，工作目录是 settings.WORKSPACE。
+    """在 Git Bash 中执行 command。
 
     返回合并后的 stdout + stderr 和退出码；超过 2000 行时只保留末尾。
     timeout 单位为秒，不传则不限制。
@@ -24,7 +24,6 @@ def run_bash(command: str, timeout: float | None = None) -> str:
     try:
         proc = subprocess.Popen(
             [exe, '-c', command],
-            cwd=settings.WORKSPACE,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
