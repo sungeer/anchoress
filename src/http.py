@@ -12,7 +12,7 @@ class _ClientHolder:
         self._client = httpx2.Client(
             timeout=httpx2.Timeout(
                 connect=5.0,
-                read=30.0,
+                read=180.0,
                 write=5.0,
                 pool=5.0
             ),

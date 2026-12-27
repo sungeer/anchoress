@@ -16,10 +16,13 @@ def chat(memory: Memory) -> str:
     payload = {
         'model': settings.LLM_MODEL,
         'messages': messages,
+        'temperature': 0.2,
+        'top_p': 1.0,
         'stream': False,
         'thinking': {
-            'type': 'disabled'
-        }
+            'type': 'enabled'  # 'disabled'
+        },
+        'reasoning_effort': 'high',
     }
 
     client = httpx.get_client()

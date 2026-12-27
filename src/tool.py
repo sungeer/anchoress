@@ -18,6 +18,9 @@ def run_bash(command: str, timeout: float | None = None) -> str:
     if timeout is not None and (not isinstance(timeout, (int, float)) or timeout <= 0):
         return f'错误：timeout 必须大于 0 — timeout={timeout}'
 
+    if timeout is None:
+        timeout = 120
+
     exe = settings.BASH_PATH
 
     flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
