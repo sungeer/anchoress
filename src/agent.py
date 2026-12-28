@@ -15,7 +15,10 @@ def run(user_input, memory: Memory, max_steps: int = 100) -> str:
 
         content = chat(memory)
 
-        assistant_message = {'role': 'assistant', 'content': content}
+        assistant_message = {
+            'role': 'assistant',
+            'content': content
+        }
         memory.add(assistant_message)
 
         kind, payload = utils.parse(content)
