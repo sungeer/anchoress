@@ -20,6 +20,12 @@ def test_parse_tool_inner_fence():
     assert utils.parse(content + '\n```') == utils.parse(content)
 
 
+def test_parse_tool_trailing_tags():
+    assert utils.parse('```tool\nls -la\n</content>') == ('tool', 'ls -la')
+    assert utils.parse('```tool\nls -la</content>') == ('tool', 'ls -la')
+    assert utils.parse('```tool\nls -la\n```\n</content>') == ('tool', 'ls -la')
+
+
 def test_parse_tool_empty():
     assert utils.parse('```tool\n```') == ('invalid', '')
     assert utils.parse('```tool\n') == ('invalid', '')

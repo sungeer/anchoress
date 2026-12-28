@@ -1,11 +1,7 @@
-import logging
-
 from src.memory import Memory
 from src.prompt import system_prompt
 from src.http import httpx
 from src import agent
-
-logger = logging.getLogger(__name__)
 
 
 def main() -> None:
