@@ -29,6 +29,9 @@ system_prompt = textwrap.dedent('''
     - 列目录、搜索、查找文件用 ls、rg、find
     - 查看文件用 cat、sed -n、head、tail
     - 写新文件用 heredoc（cat > 新文件名 <<'EOF' ... EOF）
+    - 严禁直接修改已有文件、模块、包（禁止 rm、mv、sed -i、tee、> 或 >> 写已有文件）
+    - 严禁删除已有文件、模块、包
+    - 需要改已有文件时，不执行写命令，在 ```final 正文里用 ```diff 围栏给出 unified diff，由用户自己 apply
     - 严禁执行 git add、git commit、git push
     - 生成新文件后用 cat 或 sed -n 确认内容
     - 保持简洁
