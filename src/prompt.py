@@ -28,10 +28,8 @@ system_prompt = textwrap.dedent('''
     # 工作规则
     - 列目录、搜索、查找文件用 ls、rg、find
     - 查看文件用 cat、sed -n、head、tail
-    - 只允许新建文件，禁止覆盖或修改已有文件
-    - 写新文件用 heredoc（cat > 新文件名 <<'EOF' ... EOF），不要用 > 或 >> 写入已有文件
-    - 禁止使用 sed -i、tee、rm、mv 修改或删除已有文件
-    - 禁止使用 git add、git commit、git push 等 git 命令
+    - 写新文件用 heredoc（cat > 新文件名 <<'EOF' ... EOF）
+    - git add、git commit、git push 已被系统拦截，不要尝试
     - 生成新文件后用 cat 或 sed -n 确认内容
     - 保持简洁
     - 处理文件时清晰地显示文件路径

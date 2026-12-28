@@ -38,7 +38,7 @@ def run(user_input, memory: Memory, max_steps: int = 100) -> str:
 
         command = payload
 
-        print(f'* [step-{step}] tool command, command={command[:100]}', flush=True)
+        print(f'* [step-{step}] tool command, command={command}', flush=True)
 
         try:
             output = run_bash(command)
