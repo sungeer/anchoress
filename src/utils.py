@@ -1,8 +1,3 @@
-import re
-
-_tool_close = re.compile(r'^```[ \t]*$', re.MULTILINE)
-
-
 def parse(content: str) -> tuple[str, str]:
     text = (content or '').strip()
     if not text:
@@ -16,10 +11,10 @@ def parse(content: str) -> tuple[str, str]:
         return ('final', body) if body else ('invalid', '')
 
     if head == '```tool':
-        m = _tool_close.search(rest)
-        if not m:
-            return 'invalid', ''
-        command = rest[:m.start()].strip()
+        command = rest.rstrip()
+        if command.endswith('```'):
+            command = command[:-3]
+        command = command.strip()
         return ('tool', command) if command else ('invalid', '')
 
     return 'invalid', ''

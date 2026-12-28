@@ -10,12 +10,19 @@ def test_parse_tool_multiline():
     assert utils.parse(content) == ('tool', "cat > a.txt <<'EOF'\nhello\nEOF")
 
 
-def test_parse_tool_missing_close():
-    assert utils.parse('```tool\nls -la') == ('invalid', '')
+def test_parse_tool_no_close():
+    assert utils.parse('```tool\nls -la') == ('tool', 'ls -la')
+
+
+def test_parse_tool_inner_fence():
+    content = "```tool\ncat > a.md <<'EOF'\n```text\nls\n```\nEOF"
+    assert utils.parse(content) == ('tool', "cat > a.md <<'EOF'\n```text\nls\n```\nEOF")
+    assert utils.parse(content + '\n```') == utils.parse(content)
 
 
 def test_parse_tool_empty():
     assert utils.parse('```tool\n```') == ('invalid', '')
+    assert utils.parse('```tool\n') == ('invalid', '')
 
 
 def test_parse_final():
@@ -39,6 +46,11 @@ def test_parse_no_marker():
 
 def test_parse_marker_not_first_line():
     assert utils.parse('说明\n```final\n答案') == ('invalid', '')
+
+
+def test_parse_tool_inline_text():
+    assert utils.parse('```tool ls') == ('invalid', '')
+    assert utils.parse('```final 答案') == ('invalid', '')
 
 
 def test_parse_case_and_padding():
