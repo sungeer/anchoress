@@ -29,7 +29,7 @@ system_prompt = textwrap.dedent('''
     - 列目录、搜索、查找文件用 ls、rg、find
     - 查看文件用 cat、sed -n、head、tail
     - 写新文件用 heredoc（cat > 新文件名 <<'EOF' ... EOF）
-    - git add、git commit、git push 已被系统拦截，不要尝试
+    - 严禁执行 git add、git commit、git push
     - 生成新文件后用 cat 或 sed -n 确认内容
     - 保持简洁
     - 处理文件时清晰地显示文件路径
