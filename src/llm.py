@@ -1,3 +1,9 @@
+"""优先调整 temperature，top_p 作为辅助微调
+top_p = 0.95
+代码生成/修改/重构 temperature 0.1 ~ 0.3
+文档读写/信息抽取 temperature 0.2 ~ 0.4
+代码解释/方案讨论 temperature 0.4 ~ 0.6
+"""
 from src import settings
 from src.http import httpx
 from src.memory import Memory
@@ -17,7 +23,7 @@ def chat(memory: Memory) -> str:
         'model': settings.LLM_MODEL,
         'messages': messages,
         'temperature': 0.2,
-        'top_p': 1.0,
+        'top_p': 0.95,
         'stream': False,
         'thinking': {
             'type': 'enabled'  # 'disabled'
