@@ -22,7 +22,7 @@ def chat(memory: Memory) -> str:
     payload = {
         'model': settings.LLM_MODEL,
         'messages': messages,
-        'temperature': 0.2,
+        'temperature': 0.4,
         'top_p': 0.95,
         'stream': False,
         'thinking': {
